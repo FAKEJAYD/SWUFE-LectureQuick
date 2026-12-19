@@ -25,7 +25,7 @@ sealed class Trial : Form
     readonly System.Windows.Forms.Timer timer=new(){Interval=1000};
     readonly Stopwatch clock=Stopwatch.StartNew();
     readonly DateTimeOffset start=DateTimeOffset.Now;
-    Rehearsal? sim;
+    TimingScenario? sim;
     readonly List<int> delays=[];
     long tick,previous,highest;
     int cycles,failed,locked,unlocked,resumed,gaps,whileLocked;

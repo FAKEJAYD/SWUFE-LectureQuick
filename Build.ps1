@@ -46,7 +46,7 @@ try{
         Invoke-LectureWindowTest "$root/artifacts/bin/Integration/release_win-x64/Integration.exe" ('"'+$temp+'\integration"') "$temp/integration/result.txt" 'PASS complete'
         Invoke-LectureWindowTest "$stage/LectureQuick.exe" ('--offline-ui-test "'+$temp+'\ui"') "$temp/ui/ui-pass.txt" 'PASS WebView2'
     }
-    $extensions=@('.cs','.csproj','.props','.html','.css','.js','.ico','.txt','.md','.ps1','.json','.Config','.png','.yml')
+    $extensions=@('.cs','.csproj','.props','.html','.css','.js','.ico','.txt','.md','.ps1','.json','.Config','.png','.yml','.svg','.woff2')
     foreach($subdir in @('App','Core','Integration','Soak','Tests','Notices','Docs','.github')){
         foreach($f in (Get-ChildItem -LiteralPath "$root/$subdir" -File -Recurse)){
             if($extensions -notcontains $f.Extension -or $f.FullName -match '[\\/](bin|obj|artifacts|\.vs)[\\/]'){continue}

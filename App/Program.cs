@@ -9,7 +9,22 @@ static class Assets
 {
     public static Stream Open(string name)=>Assembly.GetExecutingAssembly().GetManifestResourceStream(name)??throw new FileNotFoundException(name);
     public static string Read(string name){using var reader=new StreamReader(Open(name),Encoding.UTF8);return reader.ReadToEnd();}
-    public static string Html()=>Read("index.html").Replace("/*APP_CSS*/",Read("styles.css")).Replace("/*APP_JS*/",Read("app.js"));
+    // Package local illustrations and type with the UI. The school page never receives these assets.
+    static string Inline(string name)
+    {
+        using var stream=Open(name);
+        using var bytes=new MemoryStream();
+        stream.CopyTo(bytes);
+        return Convert.ToBase64String(bytes.ToArray());
+    }
+    public static string Html()
+    {
+        var css=Read("styles.css").Replace("@roman", Inline("instrument.woff2"))
+            .Replace("@italic", Inline("instrument-it.woff2")).Replace("@grain", Inline("grain.png"))
+            .Replace("@ring", Inline("ring.svg")).Replace("@underline", Inline("underline.svg"))
+            .Replace("@etching", Inline("book.svg"));
+        return Read("index.html").Replace("/*APP_CSS*/",css).Replace("/*APP_JS*/",Read("app.js")+"\n"+Read("setup.js"));
+    }
 }
 
 static class Program

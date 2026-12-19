@@ -80,20 +80,20 @@ sealed class Session : IDisposable
                     if(n.Kind!="报名成功" && (incident!=current.Data.Disconnected||!current.Data.Running))return;
                 }
                 current.Note(Bjt.Now,"notice",(attempt>0?"飞书重试 · ":replay?"飞书补送 · ":"飞书待发送 · ")+n.Kind);
-                string result=await Integrations.Send(b,n);
+                var result=(await Integrations.Send(b,n)).Message;
                 if(disposed||Engine!=current)return;
                 current.Note(Bjt.Now,"notice",n.Kind+" · "+result);
                 if(!Integrations.Retryable(result))return;
             }
         }catch{ /* A notification issue must not stop registration. */ }
     }
-    public async Task<string> TestBot()
+    public async Task<Delivery> TestBot()
     {
         if(Bjt.Now-lastTest<60000)return "一分钟内只能测试一次";
         if(Options.Read(Engine.Data.Account) is not Bot bot)return "请先连接账号并保存设置";
         lastTest=Bjt.Now;var e=Engine;
         var text=await Integrations.Send(bot,new("消息测试","这是手动测试，与真实报名无关。"));
-        if(!disposed&&e==Engine)e.Note(Bjt.Now,"notice","测试 · "+text);
+        if(!disposed&&e==Engine)e.Note(Bjt.Now,"notice","测试 · "+text.Message);
         return text;
     }
     public string SaveBot(Bot? bot)

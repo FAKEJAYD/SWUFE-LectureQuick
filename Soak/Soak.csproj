@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>WinExe</OutputType><UseWindowsForms>true</UseWindowsForms></PropertyGroup>
   <ItemGroup><ProjectReference Include="../Core/Core.csproj"/></ItemGroup>
+  <ItemGroup><Compile Include="../Tests/TimingScenario.cs" Link="TimingScenario.cs"/></ItemGroup>
 </Project>

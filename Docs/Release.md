@@ -1,9 +1,13 @@
-# 讲座快报 v1.0.0
+# 讲座快报 v1.1.0
 
-**[下载 Windows 64 位版](https://github.com/FAKEJAYD/SWUFE-LectureQuick/releases/download/v1.0.0/LectureQuick-Windows-x64.zip)** · [图文教程](https://github.com/FAKEJAYD/SWUFE-LectureQuick/blob/v1.0.0/Docs/Guide.md)
+**[下载 Windows 版（64 位）](https://github.com/FAKEJAYD/SWUFE-LectureQuick/releases/download/v1.1.0/LectureQuick-Windows-x64.zip)**　·　[图文教程](https://github.com/FAKEJAYD/SWUFE-LectureQuick/blob/v1.1.0/Docs/Guide.md)
 
-解压整个压缩包，双击 `LectureQuick.exe`。第一次用，建议先点「先体验演练」，不用登录就能看到程序怎样处理满员、断线和报名确认。
+解压后双击 `LectureQuick.exe`，跟着向导登录学校、选校区和时间、设置飞书提醒。最后一步点「确认开启」，才会开始真实报名。
 
-这款非官方工具供西南财经大学研究生使用。登录学校后，可以按校区、每周空闲时间和提前量筛选讲座。开启自动报名后，程序会尝试所有符合条件的场次。报名结果以学校本人名单为准。需要手机提醒的同学可以在「本机设置」里配置飞书。
+- 课表和条件摘要并排显示，拖动时可以直接核对哪些时间不报。
+- 首页用红圈标出「已确认」。只有讲座出现在学校本人名单里，数字才会增加。
+- 飞书提醒可以跳过。已保存机器人的同学，可以直接发送测试消息，再到手机上确认。
 
-适用于 Windows 10 / 11 x64。程序未签名，请核对附件中的 SHA256SUMS.txt。学校要求扫码或验证码时需要本人处理。关机或睡眠期间无法查询。
+**从旧版升级**　先从托盘退出旧程序，再解压新版本。原有设置保存在本机。想重新设置，点右上角「配置向导」。
+
+适用于 Windows 10 / 11 x64，程序未签名。请核对附件中的 `SHA256SUMS.txt`。请遵守学校规定，仅使用本人账号。电脑睡眠时无法查询，需要扫码时请本人完成。名额以学校实际分配为准。

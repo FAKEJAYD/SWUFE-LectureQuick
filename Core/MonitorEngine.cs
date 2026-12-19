@@ -58,8 +58,9 @@ public sealed class MonitorEngine
         if(e.State==state && e.Reason==reason)return;
         e.State=state;e.Reason=reason;Log(now,"booking",reason,e.Row);
     }
-    public void Apply(Rules rules,long now)
+    public void Apply(Rules rules,long now,bool guided=false)
     {
+        if(guided)Data.SetupPending=true;
         Conditions=new Filter(rules);Data.Rules=rules;Data.Approved=true;
         Data.Running=false;
         Note(now,"settings","已应用报名条件，等待开启");
@@ -67,7 +68,7 @@ public sealed class MonitorEngine
     public bool Start(long now)
     {
         if(!Data.Approved||!CanRead(now))return false;
-        Data.Running=true;Note(now,"settings","已开启自动报名");return true;
+        Data.SetupPending=false;Data.Running=true;Note(now,"settings","已开启自动报名");return true;
     }
     public void Pause(long now,string message="已暂停自动报名")
     {

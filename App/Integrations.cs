@@ -9,6 +9,10 @@ using Microsoft.Win32;
 namespace LectureQuick;
 
 sealed record Bot(string Hook,string Key);
+readonly record struct Delivery(string Message,bool Accepted=false)
+{
+    public static implicit operator Delivery(string message)=>new(message);
+}
 sealed class Integrations(Store store)
 {
     static readonly HttpClient Http = new(new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromSeconds(9)};
@@ -62,7 +66,7 @@ sealed class Integrations(Store store)
         store.Set("bot:"+account,payload);return true;
     }
     public static bool Retryable(string result)=>result.StartsWith("飞书暂时不可用",StringComparison.Ordinal);
-    public static async Task<string> Send(Bot b,Notice n)
+    public static async Task<Delivery> Send(Bot b,Notice n)
     {
         try{
             if(!Valid(b))return "配置无效";
@@ -76,7 +80,7 @@ sealed class Integrations(Store store)
             using var d=JsonDocument.Parse(await reply.Content.ReadAsStringAsync());
             if(!d.RootElement.TryGetProperty("code",out var code)||!code.TryGetInt32(out int value))return "发送结果未知，不重复推送";
             return value switch{
-                0=>sent.direct?"本机代理拒绝连接，飞书直连已接收，手机送达待核实":"飞书已接收，手机送达待核实",
+                0=>new Delivery(sent.direct?"本机代理拒绝连接，飞书直连已接收，手机送达待核实":"飞书已接收，手机送达待核实",true),
                 11232=>"飞书暂时不可用 · 频率受限",
                 19021=>"飞书拒绝 · 请核对签名密钥和电脑时间",
                 19022=>"飞书拒绝 · IP 不在机器人允许范围",

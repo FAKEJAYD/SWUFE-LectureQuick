@@ -84,6 +84,7 @@ public sealed class Profile
     public string Account {get;set;}="";
     public Rules Rules {get;set;}=Rules.Default;
     public bool Approved {get;set;}
+    public bool SetupPending {get;set;}
     public bool Running {get;set;}
     public long RetryAfter {get;set;}
     public bool LoginTried {get;set;}

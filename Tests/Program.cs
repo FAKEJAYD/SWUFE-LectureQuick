@@ -166,9 +166,18 @@ static class Suite
         Throws(()=>SchoolData.Append(result,new(2,[A]),ref total),"重复记录阻断");
         Check(SchoolData.ReadReceipt("""{"success":false,"message":"报名人数已满"}""").Result==Outcome.Full,"满额回复");
         Check(SchoolData.ReadReceipt("""{"success":false,"message":"已报名"}""").Result==Outcome.Already,"已报名回复");
-        using(var sim=new Rehearsal(T)){
+        using(var setupDb=new Store(":memory:")){
+            var user=new MonitorEngine(setupDb,Who);
+            user.Apply(Rules.Default,T,guided:true);
+            Check(user.Data.SetupPending&&!user.Data.Running&&!user.Start(T),"向导应用条件后等待名单和确认");
+            user=new MonitorEngine(setupDb,Who);
+            Check(user.Data.SetupPending&&!new MonitorEngine(setupDb,"other").Data.SetupPending,"配置进度跨重启保留且按账号隔离");
+            user.Roster(Who,[],T);user.List(Who,[],T);
+            Check(user.Start(T)&&!new MonitorEngine(setupDb,Who).Data.SetupPending,"确认开启后结束配置");
+        }
+        using(var sim=new TimingScenario(T)){
             for(int s=1;s<=23;s++)sim.Tick(T+s*1000);
-            Check(sim.Engine.Data.Today is {Confirmed:3,Tried:4},"完整演练含重启、竞争、退位及超时");
+            Check(sim.Engine.Data.Today is {Confirmed:3,Tried:4},"重启、竞争、退位及超时的组合时序");
         }
         Console.WriteLine($"完成 {passed} 项检查，0 项失败。");return 0;
     }

@@ -25,7 +25,7 @@ sealed partial class SchoolWindow : Form
     static readonly string Script=Assets.Read("school.js");
     readonly WebView2 browser=new() {Dock=DockStyle.Fill};
     readonly Label label=new(){Text="请在学校页面完成认证。监控时请勿手动操作报名列表，关闭窗口可回到后台。",Height=38,Dock=DockStyle.Top,
-        BackColor=Color.FromArgb(21,54,56),ForeColor=Color.White,TextAlign=ContentAlignment.MiddleCenter};
+        BackColor=Color.FromArgb(26,25,21),ForeColor=Color.FromArgb(251,248,239),TextAlign=ContentAlignment.MiddleCenter};
     CoreWebView2 core=null!;
     string identity="";
     int epoch;

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>讲座快报</title>
+<style>/*APP_CSS*/</style>
+</head>
+<body>
+<aside>
+ <div class="brand"><svg width="34" height="37" viewBox="0 0 36 36"><path d="M3 18v1m7-8v14m8-21v28m8-21v14m7-9v4" stroke="#9ef5be" stroke-linecap="round" stroke-width="3.8"/></svg>讲座快报</div>
+ <div class="caption">西财研究生 &nbsp; / &nbsp; 学术讲座</div>
+ <nav id="navigation" aria-label="主导航"></nav>
+ <div class="bottom">
+  <button data-act="demo" id="sideDemo"></button>
+  <button data-act="options" id="sidePrefs"></button>
+  <div class="foot">Windows <span>v1.0.0</span><small>非学校官方软件</small></div>
+ </div>
+</aside>
+<div class="workspace">
+<header><h1>监控首页</h1><div class="spacer"></div><span id="datetime"></span><button class="outline sm" data-act="window" id="schoolBtn">学校窗口</button></header>
+<section id="simNotice" hidden>离线演练中，使用虚构数据，不访问学校或飞书。<button class="text" data-act="exitDemo">退出演练</button></section>
+<main data-page="home"></main>
+</div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<script>/*APP_JS*/</script>
+</body></html>

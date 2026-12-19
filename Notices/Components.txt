@@ -1,0 +1,8 @@
+LectureQuick 1.0.0 for Windows x64
+
+.NET Runtime and Windows Desktop Runtime 10.0.16 — Microsoft and .NET contributors. See NET-LICENSE.txt, WindowsDesktop-LICENSE.txt and NET-NOTICES.txt.
+Microsoft.Data.Sqlite.Core 10.0.16 — Copyright Microsoft Corporation. MIT, see NET-LICENSE.txt.
+SQLitePCLRaw.core and SQLitePCLRaw.provider.winsqlite3 3.0.5 — Copyright 2014-2025 SourceGear, LLC. Apache 2.0, see Apache-2.0.txt.
+Microsoft.Web.WebView2 1.0.4370.26 — see WebView2-LICENSE.txt and WebView2-NOTICE.txt.
+WebView2 Evergreen Runtime and Windows SQLite are provided by the target Windows installation.
+No school frontend bundle, browser profile or personal data is included in the distribution.

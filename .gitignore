@@ -1,0 +1,12 @@
+artifacts/
+bin/
+obj/
+.vs/
+*.user
+*.db*
+*.sqlite*
+*.zip
+*.log
+*.secrets
+test-run/
+*.dmp

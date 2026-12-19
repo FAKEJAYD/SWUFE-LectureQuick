@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <DefineConstants>$(DefineConstants);LOCAL_PORTAL</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj"/>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26"/>
+    <Compile Include="../App/SchoolWindow.cs" Link="SchoolWindow.cs"/>
+    <Compile Include="../App/Session.cs" Link="Session.cs"/>
+    <Compile Include="../App/Integrations.cs" Link="Integrations.cs"/>
+    <EmbeddedResource Include="../App/Assets/school.js;fixture.html" LogicalName="%(Filename)%(Extension)"/>
+  </ItemGroup>
+  <Target Name="ExcludeUnusedWpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup><Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" /></ItemGroup>
+  </Target>
+</Project>

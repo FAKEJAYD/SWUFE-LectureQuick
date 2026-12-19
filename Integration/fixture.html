@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Offline fixture</title>
+<div id="app"><div id="mine"><button id="open">讲座报名</button></div>
+<div id="avail" role="dialog" style="display:none"><table><thead><tr><th>讲座联系人</th></tr></thead><tbody></tbody></table></div></div>
+<script>
+const p=document.querySelector('#mine'),a=document.querySelector('#avail');
+const request=(path,query='')=>fetch(location.pathname.replace('/dashboard/workplace','')+'/dataapi/ky/kycgXsjzXsbm/'+path+'?'+query,{cache:'no-store'}).then(r=>r.json());
+function component(el,personal){
+ const path=personal?'list':'listXsjz';
+ el.__vue__={$el:el,$options:{name:personal?'KycgXsjzXsbmList':'KycgXsjzXsbmJzList'},
+  role:'1',url:{list:'/ky/kycgXsjzXsbm/'+path},$store:{getters:{userInfo:{id:'fixture-user'}}},
+  ipagination:{current:1},loading:false,dataSource:[],loadData(){
+    this.loading=true;
+    request(path,'pageNo='+this.ipagination.current).then(d=>{
+      if(!d.success)return;
+      this.dataSource=d.result.records;
+      if(!personal){
+        const tbody=el.querySelector('tbody');tbody.replaceChildren();
+        for(const row of this.dataSource){
+          const tr=document.createElement('tr');tr.dataset.rowKey=row.id;
+          const td=document.createElement('td');const link=document.createElement('a');
+          link.textContent='报名';link.onclick=()=>request('apply','xsjzId='+row.id).then(d=>{
+            if(d.success){a.style.display='none';a.__vue__=null;p.__vue__.xsjzVisible=false;}
+          });
+          td.append(link);tr.append(td);tbody.append(tr);
+        }
+      }
+    }).finally(()=>this.loading=false);
+  }};
+}
+component(p,true);
+document.querySelector('#open').onclick=()=>{a.style.display='block';p.__vue__.xsjzVisible=true;component(a,false);};
+</script>
